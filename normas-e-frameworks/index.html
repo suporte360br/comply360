@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Normas e frameworks: ISO, LGPD, NIST e CIS | Comply360</title>
   <meta name="description" content="ISO 27001, 27002, 27701, 22301, 31000, 37301, 38500 e 20000, LGPD, NIST Cybersecurity Framework, CIS Controls e ITIL: para que serve cada referência.">
@@ -32,6 +34,7 @@
   <link rel="stylesheet" href="/assets/css/style.css?v=801bf1ac">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://comply360.com.br/"},{"@type":"ListItem","position":2,"name":"Normas e frameworks","item":"https://comply360.com.br/normas-e-frameworks/"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Normas, leis e frameworks acompanhados pela Comply360","itemListElement":[{"@type":"ListItem","position":1,"name":"ISO/IEC 27001 e 27002 (Segurança da informação)"},{"@type":"ListItem","position":2,"name":"ISO/IEC 27701 (Privacidade)"},{"@type":"ListItem","position":3,"name":"LGPD (Lei 13.709/2018) (Proteção de dados)"},{"@type":"ListItem","position":4,"name":"ISO 22301 (Continuidade de negócios)"},{"@type":"ListItem","position":5,"name":"ISO 31000 (Gestão de riscos)"},{"@type":"ListItem","position":6,"name":"ISO 37301 (Compliance)"},{"@type":"ListItem","position":7,"name":"ISO/IEC 38500 (Governança de TI)"},{"@type":"ListItem","position":8,"name":"ISO/IEC 20000 (Serviços de TI)"},{"@type":"ListItem","position":9,"name":"NIST Cybersecurity Framework (Cibersegurança)"},{"@type":"ListItem","position":10,"name":"CIS Controls (Controles de segurança)"},{"@type":"ListItem","position":11,"name":"ITIL (Gestão de serviços)"},{"@type":"ListItem","position":12,"name":"Questionários e auditorias (Clientes e parceiros)"}]}</script>
+  <link rel="stylesheet" href="/assets/css/estilos-inline.css?v=ecd78fe0">
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -69,20 +72,20 @@
     <section class="secao">
       <div class="container">
         <div class="grade grade-3">
-          <div class="servico"><span class="tag">Segurança da informação</span><h3 style="margin-top:12px"><a href="/solucoes/iso-27001/">ISO/IEC 27001 e 27002</a></h3><p>Requisitos do sistema de gestão de segurança da informação e guia de implementação dos 93 controles do Anexo A.</p></div>
-          <div class="servico"><span class="tag">Privacidade</span><h3 style="margin-top:12px">ISO/IEC 27701</h3><p>Extensão da ISO 27001 para gestão da privacidade da informação, útil para demonstrar conformidade com a LGPD.</p></div>
-          <div class="servico"><span class="tag">Proteção de dados</span><h3 style="margin-top:12px"><a href="/solucoes/lgpd/">LGPD (Lei 13.709/2018)</a></h3><p>Lei brasileira que regula o tratamento de dados pessoais, fiscalizada pela ANPD.</p></div>
-          <div class="servico"><span class="tag">Continuidade de negócios</span><h3 style="margin-top:12px">ISO 22301</h3><p>Requisitos do sistema de gestão de continuidade de negócios, para manter a operação durante e após incidentes.</p></div>
-          <div class="servico"><span class="tag">Gestão de riscos</span><h3 style="margin-top:12px">ISO 31000</h3><p>Princípios e diretrizes para identificar, analisar, avaliar e tratar riscos em qualquer organização.</p></div>
-          <div class="servico"><span class="tag">Compliance</span><h3 style="margin-top:12px">ISO 37301</h3><p>Requisitos do sistema de gestão de compliance, com foco em cultura, obrigações e controles.</p></div>
-          <div class="servico"><span class="tag">Governança de TI</span><h3 style="margin-top:12px">ISO/IEC 38500</h3><p>Princípios para a governança corporativa do uso da tecnologia da informação pela alta direção.</p></div>
-          <div class="servico"><span class="tag">Serviços de TI</span><h3 style="margin-top:12px">ISO/IEC 20000</h3><p>Requisitos do sistema de gestão de serviços de TI, alinhado às práticas do ITIL.</p></div>
-          <div class="servico"><span class="tag">Cibersegurança</span><h3 style="margin-top:12px">NIST Cybersecurity Framework</h3><p>Framework do instituto norte-americano NIST para organizar e medir a maturidade em cibersegurança.</p></div>
-          <div class="servico"><span class="tag">Controles de segurança</span><h3 style="margin-top:12px">CIS Controls</h3><p>Conjunto priorizado de controles técnicos de segurança mantido pelo Center for Internet Security.</p></div>
-          <div class="servico"><span class="tag">Gestão de serviços</span><h3 style="margin-top:12px">ITIL</h3><p>Boas práticas de gestão de serviços de TI, de incidentes e mudanças à melhoria contínua.</p></div>
-          <div class="servico"><span class="tag">Clientes e parceiros</span><h3 style="margin-top:12px"><a href="/solucoes/avaliacao-de-fornecedores/">Questionários e auditorias</a></h3><p>Questionários de clientes e parceiros, auditorias internas e externas e questionários customizados.</p></div>
+          <div class="servico"><span class="tag">Segurança da informação</span><h3 class="ei-002535c"><a href="/solucoes/iso-27001/">ISO/IEC 27001 e 27002</a></h3><p>Requisitos do sistema de gestão de segurança da informação e guia de implementação dos 93 controles do Anexo A.</p></div>
+          <div class="servico"><span class="tag">Privacidade</span><h3 class="ei-002535c">ISO/IEC 27701</h3><p>Extensão da ISO 27001 para gestão da privacidade da informação, útil para demonstrar conformidade com a LGPD.</p></div>
+          <div class="servico"><span class="tag">Proteção de dados</span><h3 class="ei-002535c"><a href="/solucoes/lgpd/">LGPD (Lei 13.709/2018)</a></h3><p>Lei brasileira que regula o tratamento de dados pessoais, fiscalizada pela ANPD.</p></div>
+          <div class="servico"><span class="tag">Continuidade de negócios</span><h3 class="ei-002535c">ISO 22301</h3><p>Requisitos do sistema de gestão de continuidade de negócios, para manter a operação durante e após incidentes.</p></div>
+          <div class="servico"><span class="tag">Gestão de riscos</span><h3 class="ei-002535c">ISO 31000</h3><p>Princípios e diretrizes para identificar, analisar, avaliar e tratar riscos em qualquer organização.</p></div>
+          <div class="servico"><span class="tag">Compliance</span><h3 class="ei-002535c">ISO 37301</h3><p>Requisitos do sistema de gestão de compliance, com foco em cultura, obrigações e controles.</p></div>
+          <div class="servico"><span class="tag">Governança de TI</span><h3 class="ei-002535c">ISO/IEC 38500</h3><p>Princípios para a governança corporativa do uso da tecnologia da informação pela alta direção.</p></div>
+          <div class="servico"><span class="tag">Serviços de TI</span><h3 class="ei-002535c">ISO/IEC 20000</h3><p>Requisitos do sistema de gestão de serviços de TI, alinhado às práticas do ITIL.</p></div>
+          <div class="servico"><span class="tag">Cibersegurança</span><h3 class="ei-002535c">NIST Cybersecurity Framework</h3><p>Framework do instituto norte-americano NIST para organizar e medir a maturidade em cibersegurança.</p></div>
+          <div class="servico"><span class="tag">Controles de segurança</span><h3 class="ei-002535c">CIS Controls</h3><p>Conjunto priorizado de controles técnicos de segurança mantido pelo Center for Internet Security.</p></div>
+          <div class="servico"><span class="tag">Gestão de serviços</span><h3 class="ei-002535c">ITIL</h3><p>Boas práticas de gestão de serviços de TI, de incidentes e mudanças à melhoria contínua.</p></div>
+          <div class="servico"><span class="tag">Clientes e parceiros</span><h3 class="ei-002535c"><a href="/solucoes/avaliacao-de-fornecedores/">Questionários e auditorias</a></h3><p>Questionários de clientes e parceiros, auditorias internas e externas e questionários customizados.</p></div>
         </div>
-        <p class="legenda" style="margin-top:20px">Os nomes das normas pertencem às respectivas organizações (ISO, IEC, NIST, CIS e Axelos). A Comply360 não é um organismo certificador.</p>
+        <p class="legenda ei-3ae1f62">Os nomes das normas pertencem às respectivas organizações (ISO, IEC, NIST, CIS e Axelos). A Comply360 não é um organismo certificador.</p>
       </div>
     </section>
     <section class="secao secao-alt">

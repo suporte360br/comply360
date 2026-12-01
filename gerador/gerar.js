@@ -15,6 +15,22 @@ const hash = f => crypto.createHash('md5').update(fs.readFileSync(path.join(RAIZ
 const V_CSS = hash('assets/css/style.css');
 const V_JS = hash('assets/js/main.js');
 
+// Content Security Policy (o GitHub Pages não permite cabeçalhos HTTP, por isso vai em <meta>).
+// Sem 'unsafe-inline': nada de <script> inline, on...="" nem style="" no HTML final (ver semEstiloInline abaixo).
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' https://fonts.googleapis.com",
+  "font-src https://fonts.gstatic.com",
+  "img-src 'self' data:",
+  "connect-src 'self'",
+  "frame-src 'none'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "upgrade-insecure-requests",
+].join('; ');
+const CSP_REDIRECIONAR = "default-src 'none'; base-uri 'none'; form-action 'none'";
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const dataBR = d => new Date(d + 'T12:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
 // Mais recentes primeiro; na mesma data, vale a ordem do conteudo.js
@@ -72,6 +88,8 @@ function pagina({ caminho, titulo, tituloSEO, descricao, conteudo, imagem = 'og.
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="${CSP}">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(tituloCompleto)}</title>
   <meta name="description" content="${esc(descricao)}">
@@ -776,7 +794,7 @@ paginas['404.html'] = pagina({
 
 // Redirecionamentos dos endereços do site antigo da UOL
 function redirecionar(destino) {
-  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Redirecionando…</title><link rel="canonical" href="${SITE}${destino}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${destino}"></head><body><p><a href="${destino}">Clique aqui se não for redirecionado.</a></p></body></html>\n`;
+  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${CSP_REDIRECIONAR}"><title>Redirecionando…</title><link rel="canonical" href="${SITE}${destino}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${destino}"></head><body><p><a href="${destino}">Clique aqui se não for redirecionado.</a></p></body></html>\n`;
 }
 paginas['privacy/index.html'] = redirecionar('/privacidade/');
 paginas['legal-notice/index.html'] = redirecionar('/aviso-legal/');
@@ -784,6 +802,37 @@ paginas['subpage/index.html'] = redirecionar('/');
 // Endereços do WordPress que existiu no domínio antes da UOL (vistos no Search Console)
 paginas['index.php/category/uncategorized/index.html'] = redirecionar('/blog/');
 paginas['index.php/2026/02/20/por-que-as-empresas-precisam-de-gestao-de-conformidade/index.html'] = redirecionar('/blog/por-que-empresas-precisam-de-gestao-de-conformidade/');
+
+// ---------- Estilos inline -> classes (a CSP não tem 'unsafe-inline' em style-src) ----------
+// Cada style="..." dos modelos vira uma classe ei-xxxxxxx em assets/css/estilos-inline.css (gerado; não editar).
+// As regras levam !important para manter a prioridade que o atributo style tinha.
+const estilosInline = new Map();
+const desfazEntidades = s => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+function semEstiloInline(html) {
+  return html.replace(/<[a-zA-Z][^<>]*?\sstyle="[^"]*"[^<>]*>/g, tag => {
+    const css = desfazEntidades(tag.match(/\sstyle="([^"]*)"/)[1]).trim().replace(/;\s*$/, '');
+    const classe = 'ei-' + crypto.createHash('md5').update(css).digest('hex').slice(0, 7);
+    estilosInline.set(classe, css);
+    const t = tag.replace(/\sstyle="[^"]*"/, '');
+    return /\sclass="/.test(t) ? t.replace(/\sclass="([^"]*)"/, (m, c) => ` class="${c} ${classe}"`) : t.replace(/^<([a-zA-Z][\w:-]*)/, `<$1 class="${classe}"`);
+  });
+}
+const usaEstilosInline = new Set();
+for (const arq of Object.keys(paginas)) {
+  const html = semEstiloInline(paginas[arq]);
+  if (html !== paginas[arq]) usaEstilosInline.add(arq);
+  paginas[arq] = html;
+}
+const cssInline = '/* Gerado por gerador/gerar.js a partir dos style="" dos modelos. Não edite à mão. */\n' +
+  [...estilosInline].sort(([a], [b]) => a.localeCompare(b))
+    .map(([c, css]) => `.${c}{${css.split(';').map(d => d.trim()).filter(Boolean).map(d => /!important$/.test(d) ? d : d + ' !important').join(';')}}`).join('\n') + '\n';
+fs.writeFileSync(path.join(RAIZ, 'assets/css/estilos-inline.css'), cssInline);
+const V_EI = hash('assets/css/estilos-inline.css');
+for (const arq of usaEstilosInline) paginas[arq] = paginas[arq].replace('</head>', `  <link rel="stylesheet" href="/assets/css/estilos-inline.css?v=${V_EI}">\n</head>`);
+// Trava: nada que a CSP bloquearia (style="", <script> inline, on...="") pode sair no HTML
+for (const [arq, html] of Object.entries(paginas)) {
+  if (/\sstyle="|<script>|\son[a-z]+="/i.test(html.replace(/<script type="application\/(ld\+)?json"[^>]*>[\s\S]*?<\/script>/g, ''))) throw new Error(`${arq}: conteúdo inline bloqueado pela CSP`);
+}
 
 // ---------- Gravação ----------
 for (const [arq, html] of Object.entries(paginas)) {
