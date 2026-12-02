@@ -853,4 +853,10 @@ fs.writeFileSync(path.join(RAIZ, 'sitemap.xml'),
   `\n</urlset>\n`);
 fs.writeFileSync(path.join(RAIZ, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /gerador/\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
+// Contato para relato de vulnerabilidades (RFC 9116). Renovar a data antes de vencer.
+const SECURITY_TXT_VALIDADE = '2027-12-01T00:00:00-03:00';
+fs.mkdirSync(path.join(RAIZ, '.well-known'), { recursive: true });
+fs.writeFileSync(path.join(RAIZ, '.well-known', 'security.txt'),
+  `Contact: mailto:${EMAIL}\nExpires: ${SECURITY_TXT_VALIDADE}\nPreferred-Languages: pt, en\nCanonical: ${SITE}/.well-known/security.txt\nPolicy: ${SITE}/aviso-legal/\n`);
+
 console.log(`${Object.keys(paginas).length} páginas geradas (css v=${V_CSS}, js v=${V_JS}).`);
