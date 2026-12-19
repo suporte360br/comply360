@@ -5,6 +5,8 @@
 // "tituloSEO": título mais curto para a aba e o Google, quando o título passa de ~60 caracteres.
 // "fontes": lista [texto, link] exibida no fim da matéria. Links conferidos em 31/10/2026.
 
+const { PERGUNTAS, tabela } = require('./questionario-fornecedores');
+
 const FONTE = {
   lgpd: ['Lei 13.709/2018 (Lei Geral de Proteção de Dados)', 'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm'],
   anpd: ['Autoridade Nacional de Proteção de Dados (ANPD)', 'https://www.gov.br/anpd/pt-br'],
@@ -196,12 +198,19 @@ exports.materias = [
   },
   {
     slug: 'avaliacao-de-fornecedores-questionario-de-seguranca',
-    titulo: 'Avaliação de fornecedores: como montar um processo com questionário de segurança',
-    tituloSEO: 'Avaliação de fornecedores e questionário de segurança',
+    titulo: 'Avaliação de fornecedores: processo e modelo de questionário de segurança',
+    tituloSEO: 'Avaliação de fornecedores: modelo de questionário',
     tema: 'Gestão de terceiros',
     data: '2026-10-31',
+    atualizado: '2026-12-19',
     fontes: [FONTE.lgpd, FONTE.iso27001],
-    descricao: 'Como avaliar fornecedores e parceiros com base em risco: classificação, questionários de segurança e LGPD, evidências, aprovação e monitoramento.',
+    descricao: 'Modelo gratuito de questionário de segurança e LGPD para avaliar fornecedores, com 20 perguntas, evidências, classificação de risco e critério de aprovação.',
+    faq: [
+      ['Como avaliar a segurança de um fornecedor?', 'Classifique o risco, envie um questionário proporcional a esse risco, peça evidências das respostas mais importantes, registre a aprovação e reavalie periodicamente.'],
+      ['Quantas perguntas deve ter o questionário?', 'O suficiente para o risco. Para fornecedores de baixo risco, poucas perguntas bastam. Para os de alto risco, as 20 perguntas deste modelo cobrem os temas principais e podem ser ampliadas.'],
+      ['Com que frequência reavaliar os fornecedores?', 'Uma prática comum é reavaliar os de alto risco todo ano e os de médio risco a cada dois anos, além de sempre que houver um incidente ou uma mudança relevante no serviço.'],
+      ['Fornecedor com ISO 27001 precisa responder ao questionário?', 'O certificado reduz o trabalho, mas não elimina a avaliação. Confira se ele está válido e se o escopo cobre o serviço contratado, e pergunte só o que o certificado não responde, como o tratamento de dados pessoais.'],
+    ],
     corpo: `
 <p>Boa parte dos incidentes de segurança e vazamentos de dados começa em um <strong>terceiro</strong>: um sistema contratado, um prestador com acesso à rede, um parceiro que recebe uma base de clientes. Por isso, clientes, auditores e reguladores querem saber como a empresa escolhe e acompanha seus fornecedores.</p>
 <p>Um processo de avaliação bem montado protege a empresa e, ao mesmo tempo, não trava as contratações. O segredo é <strong>proporcionalidade</strong>: o nível de exigência acompanha o risco de cada fornecedor.</p>
@@ -210,10 +219,14 @@ exports.materias = [
 <li><a href="#por-que">Por que avaliar fornecedores</a></li>
 <li><a href="#classificacao">Classifique o risco</a></li>
 <li><a href="#questionario">Monte o questionário</a></li>
+<li><a href="#modelo">Modelo de questionário com 20 perguntas</a></li>
 <li><a href="#evidencias">Peça evidências</a></li>
 <li><a href="#aprovacao">Aprovação e contrato</a></li>
 <li><a href="#monitoramento">Monitoramento contínuo</a></li>
+<li><a href="#perguntas">Perguntas frequentes</a></li>
 </ol></nav>
+
+<p><strong>Com pressa?</strong> Vá direto ao <a href="#modelo">modelo de questionário</a> ou <a href="/assets/docs/modelo-questionario-fornecedores.csv" download>baixe a planilha</a>, que abre no Excel.</p>
 
 <h2 id="por-que">Por que avaliar fornecedores</h2>
 <p>Pela LGPD, o fornecedor que trata dados pessoais em nome da empresa é um <strong>operador</strong> e deve seguir as instruções do controlador (art. 39). Se o operador descumprir a lei ou essas instruções, pode responder solidariamente pelos danos (art. 42), mas a empresa contratante continua responsável perante os titulares e a ANPD.</p>
@@ -222,6 +235,14 @@ exports.materias = [
 <h2 id="classificacao">1. Classifique o risco</h2>
 <p>Antes de enviar qualquer questionário, classifique o fornecedor com poucas perguntas: ele terá acesso a dados pessoais ou sensíveis? Acessa sistemas ou a rede da empresa? É crítico para a operação, a ponto de uma falha parar o negócio? Quantos dados e de quantos titulares?</p>
 <p>Com as respostas, defina níveis, por exemplo <strong>baixo, médio e alto risco</strong>. Um fornecedor de material de escritório não precisa responder às mesmas perguntas de um provedor de nuvem que hospeda a base de clientes.</p>
+<div class="tabela" role="region" aria-label="Exemplo de classificação de risco de fornecedores" tabindex="0"><table>
+<thead><tr><th scope="col">Nível</th><th scope="col">Quando usar</th><th scope="col">Exemplo</th><th scope="col">Avaliação</th></tr></thead>
+<tbody>
+<tr><td><strong>Baixo</strong></td><td>Não acessa dados nem sistemas</td><td>Material de escritório</td><td>Cadastro e dados fiscais</td></tr>
+<tr><td><strong>Médio</strong></td><td>Acesso limitado a dados ou sistemas, sem parar a operação em caso de falha</td><td>Agência de marketing com lista de contatos</td><td>Perguntas principais do questionário</td></tr>
+<tr><td><strong>Alto</strong></td><td>Trata dados sensíveis ou em grande volume, acessa a rede ou é crítico para a operação</td><td>Nuvem, folha de pagamento, sistema de gestão</td><td>Questionário completo e evidências</td></tr>
+</tbody></table></div>
+<p>Esses níveis são um exemplo. Ajuste os critérios ao seu negócio e registre a regra por escrito, para que todos os fornecedores sejam tratados da mesma forma.</p>
 
 <h2 id="questionario">2. Monte o questionário</h2>
 <p>O questionário deve ser objetivo e baseado em referências reconhecidas, como ISO 27001, LGPD, NIST e CIS Controls. Para os fornecedores de risco alto, cubra pelo menos:</p>
@@ -235,6 +256,20 @@ exports.materias = [
 <li>tratamento de dados pessoais: finalidade, localização, subcontratados e eliminação ao fim do contrato;</li>
 <li>certificações e relatórios independentes, como ISO 27001 ou SOC 2.</li>
 </ul>
+
+<h2 id="modelo">Modelo de questionário de segurança para fornecedores</h2>
+<p>As ${PERGUNTAS.length} perguntas abaixo servem de ponto de partida para fornecedores de alto risco. Cada uma indica a evidência a pedir e a referência: os controles do Anexo A da <a href="/blog/iso-27001-o-que-e-como-se-preparar/">ISO/IEC 27001:2022</a> ou os artigos da <a href="/blog/adequacao-lgpd-passo-a-passo/">LGPD</a>.</p>
+${tabela()}
+<p><a class="botao botao-primario" href="/assets/docs/modelo-questionario-fornecedores.csv" download>Baixar a planilha (CSV para Excel)</a></p>
+
+<h3>Como pontuar as respostas</h3>
+<p>Um critério simples é dar <strong>2 pontos</strong> para "atende", <strong>1 ponto</strong> para "atende em parte" e <strong>zero</strong> para "não atende", deixando de fora o que não se aplica. O resultado é a porcentagem sobre o máximo possível. Por exemplo:</p>
+<ul>
+<li><strong>80% ou mais:</strong> aprovado;</li>
+<li><strong>de 60% a 79%:</strong> aprovado com ressalvas, com plano de ação e prazo;</li>
+<li><strong>abaixo de 60%:</strong> reprovado ou nova avaliação depois das correções.</li>
+</ul>
+<p>Defina também <strong>itens obrigatórios</strong>, que reprovam mesmo com boa nota. Para quem guarda dados pessoais, bons candidatos são múltiplos fatores de autenticação, criptografia e prazo para avisar sobre incidentes. Os percentuais são uma sugestão: cada empresa define os seus conforme o risco que aceita.</p>
 
 <h2 id="evidencias">3. Peça evidências</h2>
 <p>Resposta sem evidência vale pouco. Para os itens mais importantes, peça documentos: certificado ISO 27001 válido (e o escopo dele), relatório SOC 2, políticas, resultado de testes de intrusão ou prints de configuração. Registre tudo junto da avaliação, com data, para mostrar a um auditor depois.</p>

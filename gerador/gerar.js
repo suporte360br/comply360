@@ -4,6 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { materias, solucoes } = require('./conteudo');
+const questionario = require('./questionario-fornecedores');
 
 const RAIZ = path.join(__dirname, '..');
 const SITE = 'https://comply360.com.br';
@@ -171,7 +172,7 @@ ${conteudo}
         </div>
       </div>
       <div class="base">
-        <span>© <span id="ano">${new Date().getFullYear()}</span> Comply360. Todos os direitos reservados.</span>
+        <span>© <span id="ano">${new Date().getFullYear()}</span> Comply 360. Todos os direitos reservados.</span>
         <span>Gestão de conformidade</span>
       </div>
     </div>
@@ -217,6 +218,7 @@ const ORG = {
   '@type': 'Organization',
   '@id': SITE + '/#organizacao',
   name: NOME,
+  alternateName: 'Comply 360',
   url: SITE + '/',
   logo: SITE + '/icon-512.png',
   image: SITE + '/assets/img/og.jpg',
@@ -265,7 +267,7 @@ const NORMAS = [
 ];
 
 const FAQ = [
-  ['O que é a Comply360?', 'A Comply360 é uma solução para apoiar a visão completa da conformidade da sua empresa ou de terceiros, por área, norma, framework, avaliação de fornecedores, processos, auditorias ou questionários customizados.'],
+  ['O que é a Comply360?', 'A Comply360, ou Comply 360, como aparece no logotipo, é uma solução para apoiar a visão completa da conformidade da sua empresa ou de terceiros, por área, norma, framework, avaliação de fornecedores, processos, auditorias ou questionários customizados.'],
   ['Quais normas e leis a Comply360 cobre?', 'Normas ISO como 27001, 27002, 27701, 22301, 31000, 37301, 38500 e 20000, a LGPD, o NIST Cybersecurity Framework, CIS Controls, ITIL e questionários customizados.'],
   ['A Comply360 serve para avaliar fornecedores?', 'Sim. A avaliação de parceiros e clientes inclui classificação de risco, questionários ISO e LGPD, evidências, aprovação e assinatura digital.'],
   ['Como conhecer a Comply360?', 'Envie uma mensagem pela página de contato ou para contato@comply360.com.br contando a necessidade da sua empresa. Retornamos para marcar uma conversa.'],
@@ -281,7 +283,7 @@ paginas['index.html'] = pagina({
   descricao: 'Gestão de conformidade com visão 360: LGPD, ISO 27001 e outras normas, riscos, controles, avaliação de fornecedores e auditorias em um só lugar.',
   preload: '<link rel="preload" as="image" type="image/webp" imagesrcset="/assets/img/hero-800.webp 800w, /assets/img/hero-1536.webp 1536w" imagesizes="100vw">\n  ',
   jsonld: [ORG, {
-    '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#site', url: SITE + '/', name: NOME, inLanguage: 'pt-BR', publisher: { '@id': SITE + '/#organizacao' }
+    '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#site', url: SITE + '/', name: NOME, alternateName: ['Comply 360', 'comply360.com.br'], inLanguage: 'pt-BR', publisher: { '@id': SITE + '/#organizacao' }
   }, {
     '@context': 'https://schema.org', '@type': 'FAQPage',
     mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
@@ -572,7 +574,7 @@ for (const s of solucoes) {
         <div>
           <span class="sobretitulo">Quem somos</span>
           <h2>Conformidade com visão 360</h2>
-          <p>A Comply360 é uma solução para apoiar a <strong>visão completa da conformidade</strong> da sua empresa ou de terceiros: por área, normas ou frameworks de mercado, avaliação de fornecedores, processos, auditorias internas e externas ou questionários customizados.</p>
+          <p>A Comply360 (Comply 360, no logotipo) é uma solução para apoiar a <strong>visão completa da conformidade</strong> da sua empresa ou de terceiros: por área, normas ou frameworks de mercado, avaliação de fornecedores, processos, auditorias internas e externas ou questionários customizados.</p>
           <p>A visão 360 de aderência e de mapeamento de riscos cobre os pilares de tecnologia, governança, riscos, privacidade, segurança da informação e continuidade de negócios, para apoiar decisões estratégicas e táticas.</p>
           <a class="botao botao-primario" href="/contato/">Fale conosco</a>
         </div>
@@ -689,7 +691,10 @@ for (const m of ordenadas) {
       author: { '@type': 'Organization', name: NOME, url: SITE + '/' },
       publisher: { '@id': SITE + '/#organizacao' },
       articleSection: m.tema
-    }],
+    }, ...(m.faq ? [{
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: m.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
+    }] : [])],
     conteudo: `
     <article class="artigo">
       ${t.html}
@@ -697,7 +702,11 @@ for (const m of ordenadas) {
       <h1 style="margin-top:12px">${esc(m.titulo)}</h1>
       <p class="meta">Publicado em <time datetime="${m.data}">${dataBR(m.data)}</time>${m.atualizado && m.atualizado !== m.data ? ` · Atualizado em <time datetime="${m.atualizado}">${dataBR(m.atualizado)}</time>` : ''} · por equipe ${NOME}</p>
       ${m.imagem ? foto(m.imagem, m.imagemAlt, 1200, 800, { carregar: 'eager', classe: 'capa', sizes: '(max-width: 780px) 100vw, 720px' }) : placa(m, ' capa')}
-      ${m.corpo.trim()}${m.fontes ? `
+      ${m.corpo.trim()}${m.faq ? `
+      <section class="faq" aria-labelledby="perguntas">
+        <h2 id="perguntas">Perguntas frequentes</h2>
+        ${m.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n        ')}
+      </section>` : ''}${m.fontes ? `
       <section class="fontes" aria-labelledby="fontes-${m.slug}">
         <h2 id="fontes-${m.slug}">Fontes</h2>
         <ul>${m.fontes.map(([nome, url]) => `<li><a href="${url}" rel="noopener">${esc(nome)}</a></li>`).join('')}</ul>
@@ -852,6 +861,10 @@ fs.writeFileSync(path.join(RAIZ, 'sitemap.xml'),
   urls.map(([u, p, d]) => `  <url><loc>${SITE}${u}</loc><lastmod>${d || HOJE}</lastmod><priority>${p}</priority></url>`).join('\n') +
   `\n</urlset>\n`);
 fs.writeFileSync(path.join(RAIZ, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /gerador/\n\nSitemap: ${SITE}/sitemap.xml\n`);
+
+// Planilha para baixar na matéria de avaliação de fornecedores
+fs.mkdirSync(path.join(RAIZ, 'assets', 'docs'), { recursive: true });
+fs.writeFileSync(path.join(RAIZ, 'assets', 'docs', 'modelo-questionario-fornecedores.csv'), questionario.csv());
 
 // Contato para relato de vulnerabilidades (RFC 9116). Renovar a data antes de vencer.
 const SECURITY_TXT_VALIDADE = '2027-12-01T00:00:00-03:00';

@@ -234,3 +234,13 @@ p { margin: 0 0 1em; }
 .selos { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .selos li { background: var(--cartao); border: 1px solid var(--linha); border-radius: 999px; padding: 8px 16px; font-size: .92rem; font-weight: 600; color: var(--tinta); }
 .selos li small { font-weight: 500; color: var(--suave); margin-left: 6px; }
+
+/* Tabelas das matérias: rolam na horizontal em telas estreitas */
+.tabela { overflow-x: auto; margin: 24px 0; border: 1px solid var(--linha); border-radius: var(--raio); background: var(--cartao); }
+.tabela table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: .94rem; line-height: 1.5; }
+.tabela th, .tabela td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--linha); }
+.tabela th { background: var(--azul-claro); color: var(--tinta); font-weight: 600; }
+.tabela tbody tr:last-child td { border-bottom: 0; }
+
+/* O topo fixo não cobre o título ao seguir um link do sumário */
+.artigo [id] { scroll-margin-top: 96px; }
