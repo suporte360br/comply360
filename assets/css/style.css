@@ -244,3 +244,5 @@ p { margin: 0 0 1em; }
 
 /* O topo fixo não cobre o título ao seguir um link do sumário */
 .artigo [id] { scroll-margin-top: 96px; }
+
+.artigo blockquote { margin: 24px 0; padding: 4px 22px; border-left: 4px solid var(--azul); background: var(--azul-claro); border-radius: 0 10px 10px 0; }

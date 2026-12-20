@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auditoria interna ISO 27001: checklist por cláusula</title>
+  <meta name="description" content="Checklist de auditoria interna da ISO 27001:2022, cláusula por cláusula, com evidências, etapas, erros comuns e como tratar as não conformidades.">
+  <link rel="canonical" href="https://comply360.com.br/blog/auditoria-interna-iso-27001-checklist/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#071427">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Comply360">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Auditoria interna ISO 27001: checklist por cláusula antes da certificação">
+  <meta property="og:description" content="Checklist de auditoria interna da ISO 27001:2022, cláusula por cláusula, com evidências, etapas, erros comuns e como tratar as não conformidades.">
+  <meta property="og:url" content="https://comply360.com.br/blog/auditoria-interna-iso-27001-checklist/">
+  <meta property="og:image" content="https://comply360.com.br/assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Auditoria interna ISO 27001: checklist por cláusula antes da certificação">
+  <meta name="twitter:description" content="Checklist de auditoria interna da ISO 27001:2022, cláusula por cláusula, com evidências, etapas, erros comuns e como tratar as não conformidades.">
+  <meta name="twitter:image" content="https://comply360.com.br/assets/img/og.jpg">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/css/style.css?v=366bbb7a">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://comply360.com.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://comply360.com.br/blog/"},{"@type":"ListItem","position":3,"name":"Auditoria interna ISO 27001: checklist por cláusula antes da certificação","item":"https://comply360.com.br/blog/auditoria-interna-iso-27001-checklist/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Auditoria interna ISO 27001: checklist por cláusula antes da certificação","description":"Checklist de auditoria interna da ISO 27001:2022, cláusula por cláusula, com evidências, etapas, erros comuns e como tratar as não conformidades.","inLanguage":"pt-BR","image":"https://comply360.com.br/assets/img/og.jpg","datePublished":"2026-12-20","dateModified":"2026-12-20","citation":[{"@type":"CreativeWork","name":"ISO/IEC 27001:2022 (página oficial da ISO)","url":"https://www.iso.org/standard/27001"}],"mainEntityOfPage":"https://comply360.com.br/blog/auditoria-interna-iso-27001-checklist/","author":{"@type":"Organization","name":"Comply360","url":"https://comply360.com.br/"},"publisher":{"@id":"https://comply360.com.br/#organizacao"},"articleSection":"Segurança da informação"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"A auditoria interna é obrigatória para a certificação ISO 27001?","acceptedAnswer":{"@type":"Answer","text":"Sim. A cláusula 9.2 exige auditorias internas em intervalos planejados, e o organismo certificador pede o relatório na auditoria de certificação."}},{"@type":"Question","name":"Quem pode fazer a auditoria interna?","acceptedAnswer":{"@type":"Answer","text":"Um colaborador ou uma consultoria, desde que tenha competência e seja imparcial. A regra prática é que ninguém audite o próprio trabalho."}},{"@type":"Question","name":"Com que frequência fazer a auditoria interna?","acceptedAnswer":{"@type":"Answer","text":"A norma fala em intervalos planejados, sem fixar um número. O mais comum é cobrir todo o sistema de gestão pelo menos uma vez por ano, com atenção maior às áreas de mais risco."}},{"@type":"Question","name":"Encontrar não conformidades impede a certificação?","acceptedAnswer":{"@type":"Answer","text":"Não. Elas mostram que a auditoria funciona. O problema é deixá-las sem causa identificada, sem correção e sem prazo."}}]}</script>
+  <link rel="stylesheet" href="/assets/css/estilos-inline.css?v=ecd78fe0">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="container">
+      <a class="marca" href="/" aria-label="Comply360, página inicial">
+        <img src="/assets/img/logo.png" alt="" width="54" height="54">
+        <span>Comply360</span>
+      </a>
+      <button class="botao-menu" aria-expanded="false" aria-controls="menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg> Menu
+      </button>
+      <nav class="menu" id="menu" aria-label="Principal">
+        <ul>
+          <li><a href="/">Início</a></li>
+          <li><a href="/solucoes/">Soluções</a></li>
+          <li><a href="/normas-e-frameworks/">Normas</a></li>
+          <li><a href="/sobre/">Sobre</a></li>
+          <li><a href="/blog/" aria-current="page">Blog</a></li>
+          <li><a class="cta-menu" href="/contato/">Fale conosco</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <article class="artigo">
+      <nav class="trilha" aria-label="Você está em"><ol><li><a href="/">Início</a></li><li><a href="/blog/">Blog</a></li><li aria-current="page">Auditoria interna ISO 27001: checklist por cláusula antes da certificação</li></ol></nav>
+      <span class="tag">Segurança da informação</span>
+      <h1 class="ei-002535c">Auditoria interna ISO 27001: checklist por cláusula antes da certificação</h1>
+      <p class="meta">Publicado em <time datetime="2026-12-20">20 de dezembro de 2026</time> · por equipe Comply360</p>
+      <div class="placa capa" aria-hidden="true"><div><small>Segurança da informação</small><strong>Auditoria interna ISO 27001</strong></div></div>
+      <p>A <strong>auditoria interna</strong> é o ensaio geral da certificação. Ela é exigida pela cláusula 9.2 da ISO/IEC 27001:2022 e mostra, antes do auditor externo, onde o sistema de gestão de segurança da informação (SGSI) ainda não funciona como deveria.</p>
+<p>Este checklist segue as cláusulas da norma e indica as evidências que costumam ser pedidas. Se você ainda está conhecendo a norma, comece por <a href="/blog/iso-27001-o-que-e-como-se-preparar/">o que é a ISO 27001 e como se preparar</a>.</p>
+
+<nav class="sumario" aria-label="Nesta matéria"><strong>Nesta matéria</strong><ol>
+<li><a href="#etapas">As 5 etapas da auditoria interna</a></li>
+<li><a href="#checklist">Checklist por cláusula</a></li>
+<li><a href="#anexo-a">Como auditar os controles do Anexo A</a></li>
+<li><a href="#nao-conformidades">Como registrar não conformidades</a></li>
+<li><a href="#erros">Erros comuns</a></li>
+<li><a href="#perguntas">Perguntas frequentes</a></li>
+</ol></nav>
+
+<h2 id="etapas">As 5 etapas da auditoria interna</h2>
+<ol>
+<li><strong>Programa:</strong> defina o que será auditado no ano, com que frequência e por quem, dando prioridade às áreas de maior risco.</li>
+<li><strong>Plano:</strong> para cada auditoria, combine escopo, critérios, datas e pessoas que serão entrevistadas.</li>
+<li><strong>Execução:</strong> entreviste, observe e peça registros. Trabalhe com amostras, por exemplo cinco desligamentos do último semestre.</li>
+<li><strong>Relatório:</strong> descreva o que foi verificado, os pontos fortes, as não conformidades e as oportunidades de melhoria.</li>
+<li><strong>Acompanhamento:</strong> confira se as correções foram feitas e se resolveram a causa.</li>
+</ol>
+
+<h2 id="checklist">Checklist por cláusula</h2>
+<p>As cláusulas 4 a 10 são obrigatórias: nenhuma pode ser excluída por quem busca a certificação.</p>
+<div class="tabela" role="region" aria-label="Checklist de auditoria interna da ISO 27001 por cláusula" tabindex="0"><table>
+<thead><tr><th scope="col">Cláusula</th><th scope="col">O que verificar</th><th scope="col">Evidências comuns</th></tr></thead>
+<tbody>
+<tr><td><strong>4.1 e 4.2</strong></td><td>A empresa identificou as questões internas e externas e as partes interessadas, incluindo se as mudanças climáticas são relevantes (emenda de 2024)</td><td>Análise de contexto, lista de partes interessadas e requisitos</td></tr>
+<tr><td><strong>4.3</strong></td><td>O escopo está documentado e cobre o que foi declarado a clientes</td><td>Documento de escopo</td></tr>
+<tr><td><strong>5.2 e 5.3</strong></td><td>A política foi aprovada pela direção e os papéis estão definidos</td><td>Política assinada, matriz de responsabilidades</td></tr>
+<tr><td><strong>6.1.2</strong></td><td>Há critérios e um método para avaliar riscos</td><td>Metodologia e planilha ou sistema de riscos</td></tr>
+<tr><td><strong>6.1.3</strong></td><td>Cada risco tem tratamento, e a Declaração de Aplicabilidade justifica inclusões e exclusões</td><td>Plano de tratamento e Declaração de Aplicabilidade</td></tr>
+<tr><td><strong>6.2 e 6.3</strong></td><td>Os objetivos de segurança são acompanhados e as mudanças no sistema são planejadas</td><td>Objetivos com metas, registro de mudanças</td></tr>
+<tr><td><strong>7.2 e 7.3</strong></td><td>As pessoas têm competência e conhecem a política</td><td>Treinamentos, testes, entrevistas</td></tr>
+<tr><td><strong>7.5</strong></td><td>Os documentos têm versão, aprovação e controle de acesso</td><td>Lista de documentos e histórico de versões</td></tr>
+<tr><td><strong>8.1 a 8.3</strong></td><td>Os processos funcionam como planejado e os riscos são reavaliados</td><td>Registros de operação, última avaliação de riscos</td></tr>
+<tr><td><strong>9.1</strong></td><td>A empresa mede se os controles funcionam</td><td>Indicadores e análises</td></tr>
+<tr><td><strong>9.2</strong></td><td>Há programa de auditoria interna, com auditores imparciais</td><td>Programa, plano e relatório de auditoria</td></tr>
+<tr><td><strong>9.3</strong></td><td>A direção analisou o sistema de gestão</td><td>Ata da análise crítica, com decisões</td></tr>
+<tr><td><strong>10.1 e 10.2</strong></td><td>As não conformidades têm causa, correção e verificação de eficácia</td><td>Registro de ações corretivas</td></tr>
+</tbody></table></div>
+
+<h2 id="anexo-a">Como auditar os controles do Anexo A</h2>
+<p>Parta da <strong>Declaração de Aplicabilidade</strong>: audite os controles que a empresa declarou usar. Não é preciso testar os 93 de uma vez, desde que o programa cubra todos os aplicáveis ao longo do ciclo. Para cada controle, faça três perguntas:</p>
+<ul>
+<li><strong>Está definido?</strong> Existe regra, responsável e frequência.</li>
+<li><strong>Está sendo feito?</strong> Há registros recentes, não só o documento.</li>
+<li><strong>Funciona?</strong> O resultado mostra que o risco foi reduzido.</li>
+</ul>
+<p>Alguns testes rendem bons achados: comparar a lista de desligados com os acessos ativos, pedir a restauração de um arquivo de backup e verificar se os fornecedores críticos foram avaliados. Para este último, use o <a href="/blog/avaliacao-de-fornecedores-questionario-de-seguranca/">modelo de questionário de fornecedores</a>.</p>
+
+<h2 id="nao-conformidades">Como registrar não conformidades</h2>
+<p>Uma boa não conformidade tem três partes: o <strong>requisito</strong>, a <strong>evidência</strong> e a <strong>falha</strong>. Um exemplo fictício:</p>
+<blockquote><p>O procedimento de acessos exige a retirada em até 24 horas após o desligamento (controle 5.18). Em uma amostra de cinco desligamentos, dois usuários continuavam ativos depois de dez dias.</p></blockquote>
+<p>Depois, registre a causa, a correção, o responsável, o prazo e como a eficácia será verificada. Corrigir só os dois usuários do exemplo não basta: é preciso entender por que o aviso de desligamento não chegou a quem retira os acessos.</p>
+
+<h2 id="erros">Erros comuns</h2>
+<ul>
+<li>Auditar só documentos, sem entrevistar pessoas nem ver registros.</li>
+<li>Deixar a auditoria para as vésperas da certificação, sem tempo de corrigir.</li>
+<li>Escalar o responsável pela segurança para auditar o próprio trabalho.</li>
+<li>Fazer a análise crítica da direção antes da auditoria interna. O resultado da auditoria é uma das entradas dessa análise.</li>
+<li>Escrever achados vagos, como "melhorar os acessos".</li>
+</ul>
+<p>A Comply360 ajuda a acompanhar requisitos, evidências e não conformidades ao longo do ano. Conheça a <a href="/solucoes/iso-27001/">solução para ISO 27001 e 27002</a>.</p>
+      <section class="faq" aria-labelledby="perguntas">
+        <h2 id="perguntas">Perguntas frequentes</h2>
+        <details><summary>A auditoria interna é obrigatória para a certificação ISO 27001?</summary><p>Sim. A cláusula 9.2 exige auditorias internas em intervalos planejados, e o organismo certificador pede o relatório na auditoria de certificação.</p></details>
+        <details><summary>Quem pode fazer a auditoria interna?</summary><p>Um colaborador ou uma consultoria, desde que tenha competência e seja imparcial. A regra prática é que ninguém audite o próprio trabalho.</p></details>
+        <details><summary>Com que frequência fazer a auditoria interna?</summary><p>A norma fala em intervalos planejados, sem fixar um número. O mais comum é cobrir todo o sistema de gestão pelo menos uma vez por ano, com atenção maior às áreas de mais risco.</p></details>
+        <details><summary>Encontrar não conformidades impede a certificação?</summary><p>Não. Elas mostram que a auditoria funciona. O problema é deixá-las sem causa identificada, sem correção e sem prazo.</p></details>
+      </section>
+      <section class="fontes" aria-labelledby="fontes-auditoria-interna-iso-27001-checklist">
+        <h2 id="fontes-auditoria-interna-iso-27001-checklist">Fontes</h2>
+        <ul><li><a href="https://www.iso.org/standard/27001" rel="noopener">ISO/IEC 27001:2022 (página oficial da ISO)</a></li></ul>
+        <p class="legenda">Links oficiais conferidos em 20 de dezembro de 2026.</p>
+      </section>
+      <div class="chamada ei-a8ffd21">
+        <div><h2 class="ei-ab66dd8">Quer organizar a conformidade da sua empresa?</h2><p>Converse com a Comply360 sobre normas, riscos, fornecedores e auditorias.</p></div>
+        <a class="botao botao-destaque" href="/contato/">Fale conosco</a>
+      </div>
+      <section class="leia-tambem" aria-labelledby="leia-tambem">
+        <h2 class="ei-53896af" id="leia-tambem">Leia também</h2>
+        <div class="grade grade-3 ei-6f30398">
+      <article class="cartao" data-tema="Segurança da informação">
+        <div class="midia"><picture><source type="image/webp" srcset="/assets/img/iso27002-600.webp 600w, /assets/img/iso27002-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 380px"><img src="/assets/img/iso27002.jpg" alt="Mão marcando uma caixa de seleção ao lado do texto Conformidade ISO 27002 (imagem ilustrativa)" width="1200" height="800" loading="lazy"></picture></div>
+        <div class="corpo">
+          <span class="tag">Segurança da informação</span>
+          <h3><a href="/blog/iso-27001-o-que-e-como-se-preparar/">ISO 27001: o que é e como se preparar para a certificação</a></h3>
+          <p>O que é a ISO/IEC 27001:2022, o que mudou nos controles do Anexo A, quem deve buscar a certificação e as etapas até a auditoria.</p>
+          <span class="meta"><time datetime="2026-10-31">31 de outubro de 2026</time></span>
+        </div>
+      </article>
+      <article class="cartao" data-tema="LGPD">
+        <div class="midia"><div class="placa" aria-hidden="true"><div><small>LGPD</small><strong>Conformidade com a LGPD</strong></div></div></div>
+        <div class="corpo">
+          <span class="tag">LGPD</span>
+          <h3><a href="/blog/conformidade-lgpd-evidencias/">Conformidade com a LGPD: 12 evidências para comprovar</a></h3>
+          <p>Veja 12 evidências que ajudam a comprovar a conformidade com a LGPD a clientes e à ANPD, com o artigo da lei, como organizar e o que fazer primeiro.</p>
+          <span class="meta"><time datetime="2026-12-20">20 de dezembro de 2026</time></span>
+        </div>
+      </article>
+      <article class="cartao" data-tema="LGPD">
+        <div class="midia"><picture><source type="image/webp" srcset="/assets/img/lgpd-600.webp 600w, /assets/img/lgpd-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 380px"><img src="/assets/img/lgpd.jpg" alt="Mão marcando uma caixa de seleção ao lado do texto Conformidade LGPD (imagem ilustrativa)" width="1200" height="800" loading="lazy"></picture></div>
+        <div class="corpo">
+          <span class="tag">LGPD</span>
+          <h3><a href="/blog/adequacao-lgpd-passo-a-passo/">Adequação à LGPD: passo a passo para empresas</a></h3>
+          <p>Um roteiro prático de adequação à LGPD: mapeamento de dados, bases legais, encarregado, direitos dos titulares, incidentes, contratos e evidências.</p>
+          <span class="meta"><time datetime="2026-10-31">31 de outubro de 2026</time></span>
+        </div>
+      </article>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <div class="colunas">
+        <div>
+          <img class="logo-rodape" src="/icon-192.png" alt="Símbolo da Comply360" width="72" height="72" loading="lazy">
+          <p>Gestão de conformidade com visão 360: normas, leis, frameworks, riscos, fornecedores e auditorias em um só lugar.</p>
+        </div>
+        <div>
+          <h2>Navegação</h2>
+          <ul>
+            <li><a href="/solucoes/">Soluções</a></li>
+            <li><a href="/normas-e-frameworks/">Normas e frameworks</a></li>
+            <li><a href="/sobre/">Sobre a Comply360</a></li>
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href="/contato/">Contato</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contato</h2>
+          <ul>
+            <li><a href="mailto:contato@comply360.com.br">contato@comply360.com.br</a></li>
+            <li><a href="/privacidade/">Política de privacidade</a></li>
+            <li><a href="/aviso-legal/">Aviso legal</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="base">
+        <span>© <span id="ano">2026</span> Comply 360. Todos os direitos reservados.</span>
+        <span>Gestão de conformidade</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/main.js?v=c60d5123" defer></script>
+</body>
+</html>
